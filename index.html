@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia Salud Viva - Tu salud, nuestra prioridad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores */
+        :root {
+            --azul-profesional: #1a73e8;
+            --azul-claro: #e8f0fe;
+            --verde-salud: #34a853;
+            --verde-claro: #e6f4ea;
+            --blanco: #ffffff;
+            --gris-claro: #f8f9fa;
+            --gris-medio: #dadce0;
+            --gris-oscuro: #5f6368;
+            --texto-oscuro: #202124;
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--azul-profesional);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--verde-salud);
+            margin: 15px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--azul-profesional);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0d5bb9;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--azul-profesional);
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--azul-profesional);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--texto-oscuro);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--azul-profesional);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.8), rgba(26, 115, 232, 0.8)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%231a73e8"/><circle cx="200" cy="150" r="80" fill="%2334a853" opacity="0.2"/><circle cx="800" cy="100" r="120" fill="%2334a853" opacity="0.2"/><circle cx="1000" cy="400" r="150" fill="%2334a853" opacity="0.2"/><circle cx="200" cy="450" r="100" fill="%2334a853" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--blanco);
+        }
+
+        .hero h2::after {
+            background-color: var(--blanco);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Bienvenida */
+        .bienvenida {
+            background-color: var(--blanco);
+        }
+
+        .bienvenida-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .bienvenida-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .bienvenida-texto p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .bienvenida-imagen {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .bienvenida-imagen img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Servicios */
+        .servicios {
+            background-color: var(--gris-claro);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .servicio {
+            background-color: var(--blanco);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .servicio:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .servicio i {
+            font-size: 3rem;
+            color: var(--azul-profesional);
+            margin-bottom: 20px;
+        }
+
+        .servicio h3 {
+            margin-bottom: 15px;
+            color: var(--azul-profesional);
+        }
+
+        /* Productos */
+        .productos {
+            background-color: var(--blanco);
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .producto {
+            background-color: var(--blanco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .producto-imagen {
+            height: 200px;
+            background-color: var(--azul-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--azul-profesional);
+            font-size: 3rem;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto-info h3 {
+            margin-bottom: 10px;
+            color: var(--azul-profesional);
+        }
+
+        .producto-info p {
+            color: var(--gris-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .producto-precio {
+            color: var(--verde-salud);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Contacto */
+        .contacto {
+            background-color: var(--gris-claro);
+        }
+
+        .contacto-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .info-contacto {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--azul-profesional);
+            padding: 30px;
+            border-radius: 10px;
+            color: var(--blanco);
+        }
+
+        .info-contacto h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-contacto p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-contacto i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mapa {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            background-color: var(--azul-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--azul-profesional);
+        }
+
+        .formulario-contacto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--azul-profesional);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gris-medio);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--azul-profesional);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--azul-profesional);
+            color: var(--blanco);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--verde-salud);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Botón de WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: var(--blanco);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mensaje de confirmación */
+        .mensaje-confirmacion {
+            display: none;
+            background-color: var(--verde-salud);
+            color: var(--blanco);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/51903547656" class="whatsapp-btn" target="_blank" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-clinic-medical"></i>
+                    <div class="logo-text">
+                        <h1>Farmacia Salud Viva</h1>
+                        <p>Tu salud, nuestra prioridad</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Bienvenidos a Farmacia Salud Viva</h2>
+            <p>Tu farmacia de confianza en Tarata, Tacna. Ofrecemos medicamentos, productos naturales y asesoría farmacéutica profesional.</p>
+            <a href="#contacto" class="btn">Contáctanos</a>
+        </div>
+    </section>
+
+    <!-- Bienvenida -->
+    <section class="bienvenida">
+        <div class="container">
+            <h2>Nuestra Farmacia</h2>
+            <div class="bienvenida-content">
+                <div class="bienvenida-texto">
+                    <p>En <strong>Farmacia Salud Viva</strong> nos dedicamos a cuidar de tu salud y bienestar. Ubicados en el corazón de Tarata, Tacna, somos tu aliado de confianza para todas tus necesidades farmacéuticas.</p>
+                    <p>Contamos con un equipo de profesionales altamente capacitados que te brindarán asesoramiento personalizado para garantizar que recibas el tratamiento más adecuado para tu condición.</p>
+                    <p>Nuestro compromiso es ofrecerte productos de la más alta calidad, desde medicamentos de marca hasta genéricos, productos naturales y de primeros auxilios, siempre con el respaldo de nuestro conocimiento farmacéutico.</p>
+                </div>
+                <div class="bienvenida-imagen">
+                    <!-- Imagen representativa usando un SVG -->
+                    <svg width="100%" height="300" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="300" fill="#e8f0fe"/>
+                        <rect x="150" y="80" width="300" height="180" rx="10" fill="#ffffff"/>
+                        <rect x="180" y="110" width="240" height="30" rx="5" fill="#1a73e8"/>
+                        <rect x="180" y="160" width="100" height="80" rx="5" fill="#34a853"/>
+                        <rect x="300" y="160" width="100" height="80" rx="5" fill="#34a853"/>
+                        <rect x="420" y="160" width="100" height="80" rx="5" fill="#34a853"/>
+                        <text x="300" y="135" text-anchor="middle" font-family="Arial" font-size="14" fill="#ffffff">Farmacia Salud Viva</text>
+                        <text x="230" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#ffffff">Medicamentos</text>
+                        <text x="350" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#ffffff">Productos Naturales</text>
+                        <text x="470" y="205" text-anchor="middle" font-family="Arial" font-size="12" fill="#ffffff">Primeros Auxilios</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio">
+                    <i class="fas fa-pills"></i>
+                    <h3>Venta de Medicamentos</h3>
+                    <p>Amplia variedad de medicamentos con y sin receta, genéricos y de marca.</p>
+                </div>
+                <div class="servicio">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Toma de Presión Arterial</h3>
+                    <p>Servicio gratuito de medición de presión arterial con asesoría profesional.</p>
+                </div>
+                <div class="servicio">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Asesoría Farmacéutica</h3>
+                    <p>Recomendaciones personalizadas sobre el uso correcto de medicamentos.</p>
+                </div>
+                <div class="servicio">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Productos Naturales</h3>
+                    <p>Suplementos herbales, vitaminas y productos de medicina natural.</p>
+                </div>
+                <div class="servicio">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>Primeros Auxilios</h3>
+                    <p>Kits y productos especializados para emergencias y cuidado básico.</p>
+                </div>
+                <div class="servicio">
+                    <i class="fas fa-syringe"></i>
+                    <h3>Inyecciones</h3>
+                    <p>Aplicación de inyecciones intramusculares y subcutáneas con seguridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="productos">
+        <div class="container">
+            <h2>Productos Destacados</h2>
+            <div class="productos-grid">
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Paracetamol 500mg</h3>
+                        <p>Alivia el dolor y reduce la fiebre. Tabletas recubiertas.</p>
+                        <p class="producto-precio">S/ 8.50</p>
+                    </div>
+                </div>
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Ibuprofeno 400mg</h3>
+                        <p>Antiinflamatorio no esteroideo para dolores musculares.</p>
+                        <p class="producto-precio">S/ 12.00</p>
+                    </div>
+                </div>
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Jarabe para la Tos</h3>
+                        <p>Alivia la tos seca y productiva. Sabor a miel y limón.</p>
+                        <p class="producto-precio">S/ 18.00</p>
+                    </div>
+                </div>
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-crutch"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Kit Primeros Auxilios</h3>
+                        <p>Contiene gasas, vendas, antisépticos y material básico.</p>
+                        <p class="producto-precio">S/ 35.00</p>
+                    </div>
+                </div>
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vitamina C 1000mg</h3>
+                        <p>Suplemento para fortalecer el sistema inmunológico.</p>
+                        <p class="producto-precio">S/ 25.00</p>
+                    </div>
+                </div>
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Jalea Real</h3>
+                        <p>Suplemento natural para aumentar la energía y vitalidad.</p>
+                        <p class="producto-precio">S/ 30.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contacto-content">
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Tarata, Tacna, Perú</p>
+                    <p><i class="fas fa-phone"></i> 903547656</p>
+                    <p><i class="fas fa-envelope"></i> saludviva@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Horario: Lunes a Domingo 8:00 AM - 10:00 PM</p>
+                    
+                    <div class="mapa">
+                        <!-- Mapa representativo -->
+                        <svg width="100%" height="100%" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#1a73e8"/>
+                            <rect x="50" y="30" width="200" height="140" rx="10" fill="#ffffff"/>
+                            <rect x="70" y="50" width="160" height="20" fill="#34a853"/>
+                            <circle cx="150" cy="120" r="30" fill="#1a73e8"/>
+                            <circle cx="150" cy="120" r="15" fill="#ffffff"/>
+                            <text x="150" y="65" text-anchor="middle" font-family="Arial" font-size="12" fill="#ffffff">Ubicación: Tarata, Tacna</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="formulario-contacto">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje:</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                    <div id="mensajeConfirmacion" class="mensaje-confirmacion">
+                        ¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Farmacia Salud Viva</h3>
+                    <p>Tu salud es nuestra prioridad. Ofrecemos productos farmacéuticos de calidad y asesoramiento profesional.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Tarata, Tacna, Perú</li>
+                        <li><i class="fas fa-phone"></i> 903547656</li>
+                        <li><i class="fas fa-envelope"></i> saludviva@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Farmacia Salud Viva - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Manejo del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener los valores del formulario
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Mostrar mensaje de confirmación
+            const mensajeConfirmacion = document.getElementById('mensajeConfirmacion');
+            mensajeConfirmacion.style.display = 'block';
+            
+            // Limpiar el formulario
+            document.getElementById('contactForm').reset();
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(function() {
+                mensajeConfirmacion.style.display = 'none';
+            }, 5000);
+        });
+
+        // Navegación suave
+        document.querySelectorAll('nav a, .btn[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar efecto a las secciones
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
